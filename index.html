@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post data</title>
+</head>
+<body>
+    <button onclick="postData()">Post Data</button>
+
+    <script>
+        async function postData() {
+                const response = await fetch('http://localhost:3000/add-product', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: 'Sample Product',
+                    price: 19.99
+                })
+            })
+           const data = await response.text();
+           console.log(data);
+        }
+    </script>
+</body>
+</html>
