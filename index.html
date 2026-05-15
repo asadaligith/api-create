@@ -6,22 +6,44 @@
     <title>Post data</title>
 </head>
 <body>
-    <button onclick="postData()">Post Data</button>
+    <button onclick="getData()">Get Products Data</button>
+
+    <div id="products"></div>
 
     <script>
-        async function postData() {
-                const response = await fetch('http://localhost:3000/add-product', {
-                method: 'POST',
+        async function getData() {
+                const response = await fetch('http://localhost:3000/products', {
+                method: 'GET',
                 headers: {
                     'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: 'Sample Product',
-                    price: 19.99
-                })
+                }
             })
-           const data = await response.text();
+           const data = await response.json();
            console.log(data);
+            const productsDiv = document.getElementById('products');
+            productsDiv.innerHTML = ``;
+            data.products.map((product)=>{
+                productsDiv.innerHTML += `
+                    <div 
+                        class="card"
+                        onclick="updateProduct(${product.id}, '${product.title}', ${product.price})"
+                    >
+                        <h2>${product.title}</h2>
+
+                        <p class="price">
+                            Rs ${product.price}
+                        </p>
+
+                        <p>
+                            ID: ${product.id}
+                        </p>
+
+                        </div>
+                        <button onclick="deleteItem(${product.id})"> Delete</button>
+                `;
+
+            })
+
         }
     </script>
 </body>
