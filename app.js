@@ -27,6 +27,37 @@ app.post('/add-product', (req , resp)=>{
     resp.status(201).json({product: newProduct});
 });
 
+app.put('/products/:id', (req , resp)=>{
+    const productId = Number(req.params.id);
+    
+    console.log(req.body.id);
+    console.log(req.body.name);
+    console.log(req.body.price);
+
+    const product = products.find((product)=> product.id === productId);
+
+    if (!product){
+        return resp.status(404).json({message: "Product not found"});
+    }
+
+    product.name = req.body.name || product.name;
+    product.price = req.body.price || product.price;
+
+    resp.json({product: product});
+})
+
+app.delete('/products/:id', (req, resp)=>{
+    const productId = Number(req.params.id);
+    const product = products.find((product)=> product.id === productId);
+
+    if (!product){
+        return resp.status(404).json({message: "Product not found"});
+    }
+
+    products = products.filter((product)=> product.id !== productId);
+    resp.json({message: "Product deleted successfully"});
+
+})
 
 
 app.listen(port , ()=>{
